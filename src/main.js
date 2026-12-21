@@ -88,17 +88,20 @@ function renderMain() {
 
   const frame = $("preview");
   const anyOpen = p.ports.some((x) => x.open);
-  if (p.preview_url && anyOpen) {
-    if (frame.dataset.url !== p.preview_url) {
-      frame.src = p.preview_url;
-      frame.dataset.url = p.preview_url;
-    }
+  // Preview is opt-in: an always-on iframe is another heavy WebKit process.
+  if (p.preview_url && anyOpen && frame.dataset.loadedFor === p.id) {
     frame.classList.remove("hidden");
     $("noPreview").classList.add("hidden");
   } else {
     frame.classList.add("hidden");
     frame.removeAttribute("src");
     delete frame.dataset.url;
+    delete frame.dataset.loadedFor;
+    $("noPreview").textContent = !p.preview_url
+      ? "هاد المشروع ما عندوش معاينة محلية."
+      : !anyOpen
+        ? "الخدمة واقفة، المعاينة ما غاديش تحمل."
+        : "المعاينة واقفة باش يبقى التطبيق خفيف. كليكي «حمّل المعاينة» ملي تحتاجها.";
     $("noPreview").classList.remove("hidden");
   }
   $("previewUrl").textContent = p.preview_url || "";
@@ -142,7 +145,7 @@ async function load() {
 
 $("chatBtn").addEventListener("click", async () => {
   if (invoke) {
-    try { await invoke("open_muse_window"); }
+    try { await invoke("open_muse"); }
     catch (err) { setOutput("خطأ", String(err)); }
   } else {
     window.open("https://muse.ai", "_blank");
@@ -178,8 +181,13 @@ $("diffBtn").addEventListener("click", async () => {
 
 $("refreshBtn").addEventListener("click", load);
 $("reloadPreview").addEventListener("click", () => {
+  const p = selected();
   const frame = $("preview");
-  if (frame.dataset.url) frame.src = frame.dataset.url;
+  if (!p || !p.preview_url) return;
+  frame.dataset.loadedFor = p.id;
+  frame.dataset.url = p.preview_url;
+  frame.src = p.preview_url;
+  renderMain();
 });
 
 load();

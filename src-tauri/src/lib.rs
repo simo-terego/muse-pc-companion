@@ -11,7 +11,6 @@ use std::net::{TcpStream, ToSocketAddrs};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Duration;
-use tauri::Manager;
 
 struct ProjectDef {
     id: &'static str,
@@ -344,21 +343,22 @@ fn git_diff_blocking(id: String) -> Result<String, String> {
     Ok(out)
 }
 
-/// Open (or focus) the Muse chat window. Remote page, no IPC capability.
+/// Open Muse chat in the system browser. An embedded WebKit window cost
+/// ~650MB on Simo's 7GB PC; the browser reuses his existing session.
 #[tauri::command]
-fn open_muse_window(app: tauri::AppHandle) -> Result<String, String> {
-    if let Some(win) = app.get_webview_window("muse") {
-        let _ = win.show();
-        let _ = win.set_focus();
-        return Ok("focused".into());
+fn open_muse() -> Result<String, String> {
+    let url = "https://muse.ai";
+    if !url_allowed(url) {
+        return Err("url not allowed".into());
     }
-    let url = url::Url::parse("https://muse.ai").map_err(|e| e.to_string())?;
-    tauri::WebviewWindowBuilder::new(&app, "muse", tauri::WebviewUrl::External(url))
-        .title("Muse")
-        .inner_size(1200.0, 850.0)
-        .build()
+    Command::new("xdg-open")
+        .arg(url)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
         .map_err(|e| e.to_string())?;
-    Ok("opened".into())
+    Ok("opened in browser".into())
 }
 
 #[derive(Serialize)]
@@ -384,7 +384,7 @@ pub fn run() {
             project_action,
             read_logs,
             git_diff,
-            open_muse_window,
+            open_muse,
             mouse_status
         ])
         .run(tauri::generate_context!())
