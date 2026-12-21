@@ -106,7 +106,10 @@ function renderMain() {
 
 function renderAll() { renderProjects(); renderMain(); }
 
+let loading = false;
 async function load() {
+  if (loading) return;
+  loading = true;
   try {
     if (invoke) {
       projects = await invoke("list_projects");
@@ -130,6 +133,8 @@ async function load() {
     }
   } catch (err) {
     setOutput("خطأ", String(err));
+  } finally {
+    loading = false;
   }
   if (!projects.some((p) => p.id === selectedId) && projects.length) selectedId = projects[0].id;
   renderAll();
@@ -178,4 +183,4 @@ $("reloadPreview").addEventListener("click", () => {
 });
 
 load();
-setInterval(load, 15000);
+setInterval(load, 30000);

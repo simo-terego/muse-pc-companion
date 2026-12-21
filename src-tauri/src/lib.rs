@@ -156,7 +156,15 @@ struct ProjectStatus {
 }
 
 #[tauri::command]
-fn list_projects() -> Vec<ProjectStatus> {
+async fn list_projects() -> Vec<ProjectStatus> {
+    // Git/port checks must never block the UI thread (v0.1 froze on a
+    // memory-pressured PC because sync commands run on the main thread).
+    tauri::async_runtime::spawn_blocking(list_projects_blocking)
+        .await
+        .unwrap_or_default()
+}
+
+fn list_projects_blocking() -> Vec<ProjectStatus> {
     let home = home_dir();
     PROJECTS
         .iter()
@@ -240,7 +248,13 @@ fn system_info() -> SystemInfo {
 }
 
 #[tauri::command]
-fn project_action(id: String, action: String) -> Result<String, String> {
+async fn project_action(id: String, action: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || project_action_blocking(id, action))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+fn project_action_blocking(id: String, action: String) -> Result<String, String> {
     let def = validate_action(&id, &action)?;
     let home = home_dir();
     match action.as_str() {
@@ -278,7 +292,13 @@ fn project_action(id: String, action: String) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn read_logs(id: String) -> Result<String, String> {
+async fn read_logs(id: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || read_logs_blocking(id))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+fn read_logs_blocking(id: String) -> Result<String, String> {
     let def = project(&id)?;
     if def.logs.is_empty() {
         return Ok("ما كاين حتى لوغ معروف لهاد المشروع.".into());
@@ -296,7 +316,13 @@ fn read_logs(id: String) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn git_diff(id: String) -> Result<String, String> {
+async fn git_diff(id: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || git_diff_blocking(id))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+fn git_diff_blocking(id: String) -> Result<String, String> {
     let def = project(&id)?;
     let dir = home_dir().join(def.folder);
     if !dir.is_dir() {

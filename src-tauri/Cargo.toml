@@ -1,6 +1,6 @@
 [package]
 name = "muse-pc-companion"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lightweight desktop companion for Muse on Linux"
 authors = ["Simo"]
 edition = "2021"
