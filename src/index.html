@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muse PC Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="logo">M</div>
+      <div>
+        <h1>Muse PC</h1>
+        <p>رفيق المشاريع على الحاسوب</p>
+      </div>
+    </div>
+
+    <button id="chatBtn" class="chat-btn">هضر مع Muse</button>
+
+    <h2>المشاريع</h2>
+    <nav id="projects"></nav>
+
+    <div class="side-card" id="mouseCard">
+      <h3>الفأرة والكيبورد</h3>
+      <p id="mouseText">كنتحقق من نوع الجلسة…</p>
+    </div>
+
+    <p class="hint">الوصول عن بعد كيبقى بـ Tailscale + SSH. هاد التطبيق ما كيفتح حتى منفذ.</p>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h2 id="projectTitle">المشاريع</h2>
+        <p id="projectFolder" class="muted" dir="ltr"></p>
+      </div>
+      <div id="sysInfo" class="chips"></div>
+    </header>
+
+    <section id="statusCards" class="cards"></section>
+
+    <section class="toolbar">
+      <button data-action="start" id="startBtn">شعّل</button>
+      <button data-action="stop" id="stopBtn">وقف</button>
+      <button data-action="open_folder">افتح المجلد</button>
+      <button data-action="open_preview" id="previewBtn">افتح المعاينة برا</button>
+      <button id="logsBtn">اللوغات</button>
+      <button id="diffBtn">فرق Git</button>
+      <button id="refreshBtn">حدّث</button>
+    </section>
+
+    <section class="preview-wrap">
+      <div class="preview-head">
+        <span>المعاينة المحلية</span>
+        <span id="previewUrl" dir="ltr" class="muted"></span>
+        <button id="reloadPreview">عاود التحميل</button>
+      </div>
+      <iframe id="preview" title="معاينة المشروع"></iframe>
+      <p id="noPreview" class="muted hidden">هاد المشروع ما عندوش معاينة محلية، ولا الخدمة واقفة.</p>
+    </section>
+
+    <section class="output-wrap">
+      <div class="preview-head"><span id="outputTitle">الخرج</span></div>
+      <pre id="output" dir="ltr">اختار مشروع، ومن بعد اللوغات ولا فرق Git.</pre>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
