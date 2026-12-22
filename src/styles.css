@@ -60,6 +60,7 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 .project .meta { font-size: 12px; color: var(--muted); }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); margin-inline-end: 6px; }
 .dot.on { background: var(--ok); }
+.dot.warn { background: #ffb020; }
 .side-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
 .side-card h3 { margin: 0 0 6px; font-size: 15px; }
 .side-card p, .hint { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }

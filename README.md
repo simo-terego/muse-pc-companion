@@ -11,7 +11,7 @@ no Tauri IPC access (capabilities are scoped to the main window only).
 ## شنو فيه دابا (v0.1)
 
 - زر «هضر مع Muse» كيفتح muse.ai في المتصفح ديالك (أخف بزاف من نافذة مدمجة على PC بـ7GB RAM)
-- المشاريع: لمسة (Medusa)، Marketplace، JemlaLens، Squidlux — واش المجلد موجود، المنافذ محلولة ولا لا، فرع Git وعدد التغييرات
+- المشاريع: لمسة (Medusa)، Marketplace، Jemla en ligne (COD)، Squidlux — بالمجلدات الحقيقية على PC — واش المجلد موجود، المنافذ محلولة ولا لا، فرع Git وعدد التغييرات
 - معاينة محلية (localhost) للمشروع المختار، كتحمل غير ملي تكليكي عليها باش يبقى التطبيق خفيف
 - لوغات لمسة، و `git diff --stat` لأي مشروع
 - تشغيل/إيقاف لمسة بالسكريبتات الموجودة أصلاً (`~/start-medusa-3d.sh` / `~/stop-medusa-3d.sh`) — غير هاد الأفعال المسموحة، حتى شي كوموند حرة ما كاينة

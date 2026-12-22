@@ -9,11 +9,11 @@ const DEMO = {
       ports: [{ port: 8000, open: true }, { port: 9000, open: true }],
       preview_url: "http://localhost:8000/ma", git_branch: "main", git_changes: 0,
       has_start: true, has_stop: true },
-    { id: "marketplace", name: "Marketplace", folder: "~/marketplace", exists: true,
+    { id: "marketplace", name: "Marketplace", folder: "~/bagisto-marketplace", exists: true,
       ports: [{ port: 8000, open: false }], preview_url: "http://localhost:8000",
       git_branch: "main", git_changes: 3, has_start: false, has_stop: false },
-    { id: "jemlalens", name: "JemlaLens", folder: "~/jemlalens", exists: false,
-      ports: [{ port: 8003, open: false }], preview_url: "http://localhost:8003",
+    { id: "jemlaenligne", name: "Jemla en ligne — COD", folder: "~/cod", exists: true,
+      ports: [], preview_url: null,
       git_branch: null, git_changes: null, has_start: false, has_stop: false },
     { id: "squidlux", name: "Squidlux", folder: "~/services-store", exists: true,
       ports: [], preview_url: null, git_branch: "main", git_changes: 0,
@@ -44,12 +44,14 @@ function renderProjects() {
     const anyOpen = p.ports.some((x) => x.open);
     const ports = p.ports.length
       ? p.ports.map((x) => `${x.port} ${x.open ? "خدام" : "واقف"}`).join(" · ")
-      : "بلا منفذ";
+      : "المجلد موجود";
     btn.innerHTML = "";
     const name = document.createElement("span");
     name.className = "name";
     const dot = document.createElement("span");
-    dot.className = "dot" + (anyOpen ? " on" : "");
+    // Green only when the folder exists here; amber when it exists but
+    // its ports are closed; red when the folder is not on this PC.
+    dot.className = "dot" + (!p.exists ? "" : (p.ports.length && !anyOpen ? " warn" : " on"));
     name.append(dot, document.createTextNode(p.name));
     const meta = document.createElement("span");
     meta.className = "meta";
@@ -128,7 +130,7 @@ async function load() {
       const mouse = await invoke("mouse_status");
       $("mouseText").textContent = mouse.enabled
         ? "مفعّل في هاد الجلسة."
-        : `ماشي مفعّل في v0.1. الجلسة ديالك ${mouse.session}، والتحكم بالفأرة كيحتاج صلاحيات الشاشة وموافقتك كل جلسة.`;
+        : `ماشي مفعّل دابا. الجلسة ديالك ${mouse.session}، والتحكم بالفأرة كيحتاج صلاحيات الشاشة وموافقتك كل جلسة.`;
     } else {
       projects = DEMO.projects;
       $("mouseText").textContent = "وضع التجربة في المتصفح — البيانات غير للعرض.";

@@ -1,1 +1,1 @@
-{"description":"Lightweight Rust + Tauri desktop companion for Muse on Linux","devDependencies":{"@tauri-apps/cli":"^2"},"name":"muse-pc-companion","private":true,"scripts":{"build":"tauri build","dev":"tauri dev"},"version":"0.1.2"}
+{"description":"Lightweight Rust + Tauri desktop companion for Muse on Linux","devDependencies":{"@tauri-apps/cli":"^2"},"name":"muse-pc-companion","private":true,"scripts":{"build":"tauri build","dev":"tauri dev"},"version":"0.1.3"}
